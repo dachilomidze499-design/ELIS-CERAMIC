@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102442">
+  <title>ELISÉ CERAMIC — Admin</title>
+  <script>
+    (function () {
+      var fileMode = window.location.protocol === "file:";
+      var root = fileMode ? "../" : "/";
+      var asset = fileMode ? "./" : "/admin/";
+      document.write('<link rel="icon" type="image/svg+xml" href="' + root + 'assets/favicon.svg?v=4">');
+      document.write('<link rel="shortcut icon" type="image/svg+xml" href="' + root + 'assets/favicon.svg?v=4">');
+      document.write('<link rel="apple-touch-icon" href="' + root + 'assets/elise-emblem.png?v=4">');
+      document.write('<link rel="stylesheet" href="' + asset + 'css/admin.css?v=4">');
+    }());
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main id="login" class="login"><form class="login-card" id="pinForm" novalidate><p class="eyebrow">ELISÉ CERAMIC</p><h1>Studio Admin</h1><input id="pin" name="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" autocomplete="current-password" autofocus><button class="button primary" id="pinSubmit" type="submit">ENTER</button><p id="loginError" role="alert"></p></form></main>
+<main id="dashboard" class="dashboard" hidden><aside class="side"><h2>ELISÉ CERAMIC</h2><nav><button class="active" data-tab="overview">Analytics</button><button data-tab="products">Products & Stock</button><button data-tab="orders">Orders</button><button data-tab="customs">Custom Requests</button><button data-tab="reviews">Reviews</button><button data-tab="content">Live Sync & Offers</button><button data-tab="backup">Backup</button></nav></aside><section class="content"><header class="topbar"><p><span class="live-dot"></span> Live storefront sync</p><button id="logout">Lock</button></header><div id="tabContent"></div></section></main>
+<div class="toast" id="toast"></div>
+<script>
+  (function () {
+    var fileMode = window.location.protocol === "file:";
+    var store = fileMode ? "../js/store.js?v=4" : "/js/store.js?v=4";
+    var admin = fileMode ? "./js/admin.js?v=4" : "/admin/js/admin.js?v=4";
+    document.write('<script src="' + store + '"><\/script>');
+    document.write('<script src="' + admin + '"><\/script>');
+  }());
+</script>
+</body>
+</html>
